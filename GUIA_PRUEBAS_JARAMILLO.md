@@ -11,10 +11,10 @@ Preparamos esta guía para que el equipo de Jaramillo Mora pueda instalar el pro
 | [Docker Desktop](https://www.docker.com/products/docker-desktop/) | Levantar n8n y su almacenamiento local. |
 | [Python](https://www.python.org/downloads/) (3.11 recomendado) | Ejecutar las interfaces Streamlit. |
 | [Git](https://git-scm.com/) o descarga ZIP | Obtener los archivos del repositorio. |
-| [OpenAI API](https://platform.openai.com/) | Cuenta y proyecto autorizados, facturación activa y credencial propia. |
-| Navegador e Internet | Acceso a las aplicaciones locales y al proveedor del modelo. |
+| Modelo de IA compatible | [OpenAI API](https://platform.openai.com/) es la configuración de referencia: cuenta y proyecto autorizados, facturación activa y credencial propia. Se pueden evaluar otros proveedores o modelos locales. |
+| Navegador y conectividad | Acceso a las aplicaciones locales y al proveedor del modelo (Internet para API en la nube; acceso al servidor de inferencia para modelos locales). |
 
-En equipos corporativos, validar previamente permisos de instalación, política de Docker Desktop, salida de red a OpenAI, uso de datos y presupuesto. Ollama, Cloudflare y WhatsApp no son requisitos del recorrido principal.
+En equipos corporativos, validar previamente permisos de instalación, política de Docker Desktop, salida de red al proveedor seleccionado, uso de datos y presupuesto. Ollama, Cloudflare y WhatsApp no son requisitos del recorrido principal.
 
 ## 2. Descargar e iniciar n8n
 
@@ -53,7 +53,9 @@ Todos los JSON están inactivos por defecto. Antes de publicar, configurar las t
 
 **B. Referencias entre workflows.** En 00 seleccionar 01 para `registrar_solicitud` y 02 para `consultar_solicitud`. En 06 D seleccionar 02, 05 y 03 en `consultar_solicitud`, `consultar_historial` y `Call '03 - Actualizar Solicitud'`. Si el import conserva los IDs, igualmente comprobar que apuntan a las copias nuevas y no a otro proyecto. No modificar las expresiones de entrada.
 
-**C. Credencial del modelo.** Crear una credencial OpenAI API en n8n con la clave emitida por la cuenta de pruebas. Seleccionarla en el nodo OpenAI Chat Model de 00 y en los dos nodos OpenAI Chat Model de 06 D. Los JSON contienen el identificador `gpt-6-luna`; elegir un modelo que realmente esté habilitado en la cuenta de pruebas, compatible con herramientas y JSON estructurado. No pegar la clave en los prompts, Python, GitHub o archivos `.env` del repositorio. Los nodos Ollama desconectados se pueden dejar sin configurar.
+**C. Credencial del modelo (configuración de referencia con OpenAI).** Crear una credencial OpenAI API en n8n con la clave emitida por la cuenta de pruebas. Seleccionarla en el nodo OpenAI Chat Model de 00 y en los dos nodos OpenAI Chat Model de 06 D. Los JSON contienen el identificador `gpt-6-luna`; elegir un modelo que realmente esté habilitado en la cuenta de pruebas, compatible con herramientas y JSON estructurado. No pegar la clave en los prompts, Python, GitHub o archivos `.env` del repositorio. Los nodos Ollama desconectados se pueden dejar sin configurar.
+
+Si el equipo prefiere Claude (Anthropic API), Gemini o un modelo local mediante Ollama, consultar la sección 9.5 de la [documentación técnica](DOCUMENTACION_TECNICA.md). Sustituir los tres nodos de modelo conectados en 00 y 06 D, configurar las credenciales o el servidor de inferencia y verificar la compatibilidad con herramientas y salida estructurada. Mantener los contratos HTTP y las ramas de aprobación. Repetir todas las pruebas de aceptación antes de utilizar la nueva configuración. Estas alternativas no se han validado integralmente en la versión final; recomendamos probar primero la configuración de referencia cuando sea posible.
 
 **D. Disparadores y seguridad.** Mantener 04, 08 y las variantes 06 fuera de la prueba. En 03, el webhook de edición manual es experimental: deshabilitar el nodo Webhook si no se necesita, sin desconectar el disparador `When Executed by Another Workflow`. Si se conserva ese webhook, crear una credencial Header Auth propia y restringirlo a la red de pruebas. No publicar 04, que ofrece otra ruta de actualización. Mantener la instancia en localhost y no habilitar túneles públicos. Los webhooks de lectura y el chat no verifican identidad del propietario.
 
@@ -126,7 +128,7 @@ Registrar fecha, versión de n8n, modelo, resultado y evidencia de cada prueba. 
 | Síntoma | Comprobación |
 |---|---|
 | 404 del chat | Workflow publicado y URL de producción correcta. |
-| Error de credencial / 401 / 429 | Credencial de OpenAI, modelo habilitado, cupo, saldo, límites y conectividad. |
+| Error de credencial / 401 / 429 | Credencial del proveedor, modelo habilitado, cupo, saldo, límites y conectividad. Para Ollama, verificar disponibilidad del servidor y recursos de cómputo. |
 | Data Table no encontrada | Reasignar todos los nodos que usan las dos tablas. |
 | Subflujo no encontrado | Reseleccionar el workflow de destino por nombre. |
 | Panel sin registros | Probar `http://localhost:5678/webhook/tickets`, crear primero un ticket y revisar ejecución de 07. |
@@ -140,6 +142,6 @@ El repositorio es suficiente para compartir el código; no aloja los servicios. 
 
 Para detener, usar `Ctrl+C` en las dos consolas de Streamlit y `docker compose stop n8n` desde la raíz. No utilizar `down -v` si se desea conservar las tablas y los workflows. Respaldar el volumen de forma privada.
 
-**Antes de un piloto real:** validar protección de datos, políticas de OpenAI, autenticación y auditoría, costos, pruebas de carga y recuperación, permisos, SLA y la posibilidad de integración con SAP. WhatsApp Business requiere una configuración y aprobación propias de Meta. Ninguno de estos servicios empresariales se incluye como integración productiva en esta entrega.
+**Antes de un piloto real:** validar protección de datos, políticas del proveedor de IA seleccionado, autenticación y auditoría, costos, pruebas de carga y recuperación, permisos, SLA y la posibilidad de integración con SAP. WhatsApp Business requiere una configuración y aprobación propias de Meta. Ninguno de estos servicios empresariales se incluye como integración productiva en esta entrega.
 
 Documentación de referencia: [n8n](https://docs.n8n.io/), [Streamlit](https://docs.streamlit.io/), [OpenAI API](https://platform.openai.com/docs/), [Docker Compose](https://docs.docker.com/compose/).

@@ -1,7 +1,7 @@
 # Documentación técnica — Asistente de IA para posventa
 
 **LADRAMILLOS | Proyecto Integrador I | Pontificia Universidad Javeriana Cali**  
-**Reto:** Jaramillo Mora Constructora · **Versión documental:** 2.1 · **Fecha:** 26 de noviembre de 2026
+**Reto:** Jaramillo Mora Constructora · **Versión documental:** 2.2 · **Fecha:** 26 de noviembre de 2026
 
 Este documento reúne la arquitectura, el código, los flujos de n8n y las condiciones de operación del prototipo que desarrollamos en Proyecto Integrador I. Trabajamos con datos ficticios y sin conexión a los sistemas productivos de Jaramillo Mora.
 
@@ -56,7 +56,7 @@ flowchart LR
     W["WhatsApp / Meta"] -.->|"Canal experimental"| P
 ```
 
-**Figura 1.** Contexto del sistema y sus actores. OpenAI es un servicio externo requerido para los agentes principales. SAP no recibe ni devuelve información en el prototipo.
+**Figura 1.** Contexto del sistema y sus actores. OpenAI es el proveedor externo que utilizamos en la configuración de referencia de los agentes principales; puede sustituirse por un modelo compatible (véase la sección 9.5). SAP no recibe ni devuelve información en el prototipo.
 
 ### 2.2 Contenedores y servicios
 
@@ -95,7 +95,7 @@ flowchart TB
 | Python | Aplicaciones de presentación, comunicación HTTP, procesamiento visual de datos y SQLite. | Entrenar el modelo o implementar la lógica completa de los agentes. |
 | Streamlit | Navegación, chat de clientes, panel, tablas, gráficos y seguimiento. | Sustituir el almacenamiento operativo de n8n. |
 | n8n | Disparadores, agentes, herramientas, expresiones, validaciones y subflujos de negocio. | Gestionar por sí solo identidad empresarial o garantía de vivienda. |
-| OpenAI API | Interpretación conversacional y, en 06 D, clasificación estructurada de la acción. | Ser la base de datos o decidir unilateralmente cambios de estado. |
+| OpenAI API | Proveedor utilizado en nuestra versión final para la interpretación conversacional y, en 06 D, clasificación estructurada de la acción. | Ser la base de datos o decidir unilateralmente cambios de estado. |
 | Data Tables | Almacenamiento de solicitudes y movimientos. | Almacenar todo el diálogo del cliente. |
 | SQLite | Persistencia local de mensajes del chat cliente. | Ser la base de datos de tickets. |
 | Docker Compose | Reproducción de la instancia de n8n y montaje del volumen persistente. | Empaquetar actualmente las dos aplicaciones Python. |
@@ -783,7 +783,7 @@ Durante la demostración usamos Cloudflare Tunnel para acceder desde otros dispo
 | `CHAT_DEMO_ACCESS_CODE` | `config_demo.ps1` local | Código compartido opcional; vacío desactiva el filtro. |
 | `POSVENTA_UPDATE_WEBHOOK_URL` / `POSVENTA_UPDATE_API_KEY` | `.streamlit/secrets.toml` local si se usa el conector alternativo | Configuración experimental; no necesaria para la vista activa. |
 | API de tickets e historial | Constantes `API_TICKETS` / `API_HISTORIAL` en tres vistas | `http://localhost:5678/webhook/tickets` y `/webhook/historial`. Actualmente no se centralizan por variable de entorno. |
-| Credencial OpenAI | Gestor de credenciales n8n | Asociar a los tres nodos OpenAI conectados de 00 y 06 D. Nunca distribuir la clave. |
+| Credencial del proveedor de IA | Gestor de credenciales n8n | En la configuración de referencia, asociar OpenAI a los tres nodos conectados de 00 y 06 D. Para otro proveedor, configurar los nodos y credenciales correspondientes. Nunca distribuir claves. |
 
 La zona horaria `America/Bogota` se define en Compose mediante `TZ` y `GENERIC_TIMEZONE`. Las plantillas son referencias sin secretos; las configuraciones privadas deben mantenerse fuera del control de versiones [6, 8].
 
@@ -816,6 +816,21 @@ Invoke-RestMethod 'http://localhost:5678/webhook/historial'
 ```
 
 Los GET deben ejecutarse exclusivamente en el entorno local con tablas de prueba. La respuesta vacía de una tabla recién creada no es una avería por sí sola; verificar el comportamiento del endpoint y del panel también con cero filas.
+
+### 9.5 Elección y sustitución del modelo de IA
+
+En la versión final utilizamos OpenAI API. Los modelos se conectan a los agentes mediante n8n, mientras que las interfaces Streamlit consumen los mismos contratos HTTP y los subflujos mantienen las operaciones sobre las tablas. Esta separación permite cambiar de proveedor sin rediseñar inicialmente las interfaces ni el esquema de datos.
+
+| Alternativa | Nodo de n8n | Requisitos de adaptación |
+|---|---|---|
+| OpenAI API | OpenAI Chat Model | Configuración de referencia; credencial autorizada, acceso a Internet y modelo habilitado. |
+| Claude (Anthropic API) | Anthropic Chat Model | Credencial propia y modelo compatible con herramientas y salida estructurada. |
+| Google Gemini API | Google Gemini Chat Model | Credencial propia y validación de herramientas, parámetros y respuestas. |
+| Modelos locales mediante Ollama (por ejemplo, Qwen) | Ollama Chat Model | Servidor de inferencia accesible desde n8n, recursos de cómputo suficientes y modelo compatible. |
+
+Para realizar el cambio, duplicar los workflows 00 y 06 D en un entorno de pruebas. Sustituir el modelo conectado al agente de 00 y los dos modelos de 06 D (agente principal e intérprete de acción). Mantener inicialmente las conexiones de memoria, herramientas, parser y aprobación, así como los contratos de entrada y salida. Revisar los prompts y parámetros si el nuevo modelo lo requiere. Para un servidor Ollama en el anfitrión de Docker Desktop, comprobar el acceso desde n8n mediante `http://host.docker.internal:11434`; adaptar la dirección a la infraestructura elegida. No activar simultáneamente dos modelos conectados a la misma entrada del agente.
+
+Repetir las pruebas de la sección 11, en particular registro, consulta, historial, salida estructurada, aprobación y rechazo de cambios. Comparar latencia, consumo, calidad de las respuestas y cumplimiento de las políticas de privacidad. La inferencia local puede evitar el envío de mensajes a una API externa, pero requiere revisar también las demás conexiones y registros del sistema. Exploramos Ollama durante el desarrollo; Claude, Gemini y otros modelos son alternativas de adaptación que no hemos validado integralmente con la versión final.
 
 ## 10. Seguridad y privacidad
 
@@ -990,9 +1005,10 @@ flowchart TB
     S <-->|"API empresarial; sujeta a viabilidad"| ERP["SAP"]
     W["WhatsApp oficial"] -.->|"Canal por evaluar"| G
     N -.-> O["Monitoreo y control de consumo"]
+    N -.->|"Solicitud de atención humana"| H["Cola de atención / asesor"]
 ```
 
-**Figura 21.** Propuesta de evolución. La autenticación, la autorización, el adaptador SAP, la auditoría empresarial y la integración oficial con WhatsApp quedan pendientes de desarrollo. Su diseño depende de los sistemas, permisos y políticas que Jaramillo Mora autorice.
+**Figura 21.** Propuesta de evolución. La autenticación, la autorización, el adaptador SAP, la auditoría empresarial y la integración oficial con WhatsApp y la derivación a un asesor quedan pendientes de desarrollo. Su diseño depende de los sistemas, permisos y políticas que Jaramillo Mora autorice.
 
 | Etapa propuesta | Entregable y condición para avanzar |
 |---|---|
@@ -1003,6 +1019,14 @@ flowchart TB
 | 5. Evaluar ampliación | Decidir sobre WhatsApp oficial y escritura SAP únicamente después de la validación técnica, operativa y empresarial. |
 
 Para una implementación empresarial mantendríamos la separación entre la interpretación de los mensajes y las operaciones sobre los datos. El sistema de gestión autorizado debe confirmar los registros y controlar las modificaciones. Si falla el modelo o alguna herramienta, el usuario necesita una respuesta clara y un canal de atención alternativo definido por la empresa.
+
+### 13.3 Atención por un asesor humano (propuesta)
+
+Para una siguiente versión proponemos incluir en el chat del cliente la opción «Hablar con un asesor». El cliente debe poder solicitarla directamente si no está satisfecho con la atención de la IA, si prefiere hablar con una persona o si el agente no logra resolver su consulta. No debería ser necesario insistir varias veces ni depender exclusivamente de que el modelo detecte la inconformidad.
+
+La interfaz podría enviar una solicitud explícita a un nuevo workflow de n8n. Este flujo registraría el motivo de la derivación, el radicado si existe y el contexto mínimo autorizado para que el asesor retome la atención sin pedir nuevamente toda la información. La solicitud se enviaría al canal o cola de atención que defina Jaramillo Mora. El cliente recibiría confirmación de que se solicitó atención humana, sin prometer disponibilidad inmediata ni un tiempo de respuesta que no esté definido. Mientras el asesor tenga asignada la conversación, se suspenderían las respuestas automáticas para evitar mensajes contradictorios.
+
+La empresa deberá definir la asignación de asesores, horarios, tiempos de respuesta, autenticación y tratamiento de datos. Para validar esta mejora habría que comprobar la solicitud directa, la derivación cuando el agente no puede resolver el caso, la ausencia de solicitudes duplicadas y la continuidad de la conversación. Este flujo no forma parte de los 13 workflows entregados y no está implementado en el prototipo actual.
 
 ## 14. Referencias técnicas
 
