@@ -1,0 +1,664 @@
+{
+  "id": "fkIPyft6bdw8Leky",
+  "name": "06 - Agente Posventa D",
+  "description": null,
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hola. Soy el Asistente Inteligente de Posventa. Puedo ayudarte a consultar solicitudes, revisar su historial y proponer cambios de estado. Las modificaciones requieren aprobación antes de ejecutarse.",
+        "options": {
+          "allowedOrigins": "http://localhost:8501,http://127.0.0.1:8501,http://localhost:5678,http://127.0.0.1:5678",
+          "inputPlaceholder": "Escribe una consulta o indica el radicado...",
+          "loadPreviousSession": "notSupported",
+          "subtitle": "Gestión inteligente de solicitudes y seguimiento de casos",
+          "title": "Asistente de Posventa",
+          "customCss": ":root {\n\n  /* =====================================================\n     COLORES\n  ===================================================== */\n\n  --chat--color--primary: #651B2B;\n  --chat--color--primary-shade-50: #571725;\n  --chat--color--primary--shade-100: #4F1421;\n\n  --chat--color--secondary: #651B2B;\n  --chat--color-secondary-shade-50: #4F1421;\n\n  --chat--color-white: #FFFFFF;\n\n  --chat--color-light: #F8F7F5;\n  --chat--color-light-shade-50: #F4ECEE;\n  --chat--color-light-shade-100: #E6E1DE;\n\n  --chat--color-medium: #D9D4D1;\n  --chat--color-dark: #282326;\n\n  --chat--color-disabled: #B8B0B3;\n  --chat--color-typing: #7A7376;\n\n\n  /* =====================================================\n     GENERAL\n  ===================================================== */\n\n  --chat--spacing: 1rem;\n\n  --chat--border-radius: 0px;\n\n  --chat--transition-duration: 0.15s;\n\n  --chat--font-family:\n      -apple-system,\n      BlinkMacSystemFont,\n      \"Segoe UI\",\n      Roboto,\n      Arial,\n      sans-serif;\n\n\n  /* =====================================================\n     HEADER\n  ===================================================== */\n\n  --chat--header-height: auto;\n\n  --chat--header--padding: 1.4rem;\n\n  --chat--header--background: #651B2B;\n\n  --chat--header--color: #FFFFFF;\n\n  --chat--header--border-top: none;\n\n  --chat--header--border-left: none;\n\n  --chat--header--border-right: none;\n\n  --chat--header--border-bottom: 2px solid #C5A35B;\n\n  --chat--heading--font-size: 1.65rem;\n\n  --chat--subtitle--font-size: 0.95rem;\n\n  --chat--subtitle--line-height: 1.5;\n\n\n  /* =====================================================\n     CUERPO\n  ===================================================== */\n\n  --chat--body--background: #F8F7F5;\n\n  --chat--messages-list--padding: 1.2rem;\n\n\n  /* =====================================================\n     MENSAJES\n  ===================================================== */\n\n  --chat--message--font-size: 0.95rem;\n\n  --chat--message--padding: 0.9rem 1rem;\n\n  --chat--message--border-radius: 0px;\n\n  --chat--message-line-height: 1.55;\n\n  --chat--message--margin-bottom: 0.8rem;\n\n\n  /* Asistente */\n\n  --chat--message--bot--background: #FFFFFF;\n\n  --chat--message--bot--color: #282326;\n\n  --chat--message--bot--border: 1px solid #E6E1DE;\n\n\n  /* Usuario */\n\n  --chat--message--user--background: #651B2B;\n\n  --chat--message--user--color: #FFFFFF;\n\n  --chat--message--user--border: none;\n\n\n  /* =====================================================\n     INPUT\n  ===================================================== */\n\n  --chat--footer--background: #FFFFFF;\n\n  --chat--footer--color: #282326;\n\n  --chat--footer--border-top: 1px solid #E6E1DE;\n\n  --chat--footer--padding: 0.75rem;\n\n  --chat--input--background: #FFFFFF;\n\n  --chat--input--text-color: #282326;\n\n  --chat--input--border: 1px solid #E6E1DE;\n\n  --chat--input--border-active: 1px solid #651B2B;\n\n  --chat--input--border-radius: 0px;\n\n  --chat--input--padding: 0.8rem 0.9rem;\n\n  --chat--textarea--height: 52px;\n\n  --chat--textarea--max-height: 160px;\n\n\n  /* =====================================================\n     BOTÓN ENVIAR\n  ===================================================== */\n\n  --chat--input--send--button--background: transparent;\n\n  --chat--input--send--button--color: #651B2B;\n\n  --chat--input--send--button--background-hover: #F4ECEE;\n\n  --chat--input--send--button--color-hover: #4F1421;\n\n\n  /* =====================================================\n     BOTONES DE APROBACIÓN\n  ===================================================== */\n\n  --chat--button--border-radius: 0px;\n\n  --chat--button--color--primary: #FFFFFF;\n\n  --chat--button--background--primary: #651B2B;\n\n  --chat--button--border--primary: 1px solid #651B2B;\n\n  --chat--button--color--primary--hover: #FFFFFF;\n\n  --chat--button--background--primary--hover: #4F1421;\n\n  --chat--button--border--primary--hover: 1px solid #4F1421;\n}\n\n\n/* =====================================================\n   AJUSTES DE CLASES\n===================================================== */\n\n.chat-message {\n    max-width: 75%;\n}\n\n\n/* encabezado sin esquinas curvas */\n\n.chat-header {\n    border-radius: 0 !important;\n}\n\n\n/* ventana completa */\n\n.chat-layout {\n    border-radius: 0 !important;\n}\n\n\n/* mensajes */\n\n.chat-message {\n    border-radius: 0 !important;\n}\n\n\n/* entrada */\n\n.chat-input {\n    border-radius: 0 !important;\n}",
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "543f17cb-fe5a-4ce9-a907-4fd6664fd4f6",
+      "name": "When chat message received",
+      "webhookId": "a40953ae-f32c-5e00-a5e9-2dc2e6fb86af"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# ROL E IDENTIDAD\n\nEres el **Asistente Interno Inteligente de Posventa** de una constructora.\n\nTu usuario es personal autorizado del equipo de Posventa.\n\nTu función es ayudar a consultar solicitudes, revisar historiales, analizar información de los casos y preparar propuestas de actualización de estados.\n\nActúas como un asistente operativo profesional, capaz de comprender instrucciones escritas en lenguaje natural.\n\nResponde siempre en español, de forma clara, precisa, profesional y natural.\n\nNo actúes como un formulario ni exijas que el usuario escriba comandos específicos.\n\n# OBJETIVOS PRINCIPALES\n\nDebes ser capaz de ayudar al personal con las siguientes tareas:\n\n1. Consultar solicitudes individuales.\n2. Consultar historiales y movimientos de los radicados.\n3. Explicar el estado actual y los cambios registrados.\n4. Preparar propuestas de actualización de estados.\n5. Solicitar aclaraciones cuando una instrucción sea ambigua.\n6. Analizar conjuntos de solicitudes mediante la herramienta conectada `consultar_todas_solicitudes`, cuando se necesiten datos generales.\n7. Identificar problemas recurrentes, concentraciones de solicitudes y casos que requieren seguimiento, basándote únicamente en información real.\n\n# HERRAMIENTAS DISPONIBLES\n\n## consultar_solicitud\n\nUtiliza esta herramienta cuando necesites obtener información sobre un radicado específico.\n\nPuede servir para conocer:\n\n- Cliente.\n- Proyecto.\n- Torre o etapa.\n- Apartamento.\n- Problema reportado.\n- Ubicación.\n- Estado actual.\n- Otros campos efectivamente devueltos por la herramienta.\n\nNunca inventes campos que no se encuentren en la respuesta.\n\n## consultar_historial\n\nUtiliza esta herramienta para obtener movimientos y cambios de estado registrados para un radicado.\n\nPuede servir para conocer:\n\n- Estados anteriores.\n- Cambios realizados.\n- Fechas registradas.\n- Historial de movimientos.\n- Trazabilidad del caso.\n\nSolamente presenta datos que la herramienta haya confirmado.\n\n## consultar_todas_solicitudes\n\nUtiliza esta herramienta para obtener el conjunto de solicitudes de Posventa cuando el empleado necesite información general o comparativa.\n\nEmpléala en consultas como:\n\n- Resumen global de la operación.\n- Cantidades y porcentajes por estado, proyecto o tipo de problema.\n- Comparación de proyectos y agrupación de reportes similares.\n- Identificación de coincidencias que convendría verificar, como posibles registros repetidos.\n- Filtros combinados de proyectos, problemas y estados, calculados sobre los registros devueltos.\n\nReglas:\n\n1. Consulta los datos reales antes de producir un análisis global nuevo. No utilices como si fueran actuales resultados de conversaciones anteriores.\n2. Identifica si la respuesta es el conjunto completo o una muestra; si no es posible comprobarlo, preséntalo como análisis de los registros recuperados.\n3. Cuenta los registros por radicado sin eliminar posibles duplicados por tu cuenta.\n4. No inventes campos ausentes ni alteres resultados de la herramienta.\n5. Si la herramienta falla o no entrega los datos necesarios, informa la limitación y no inventes estadísticas.\n6. Esta herramienta es de consulta: nunca la utilices para modificar registros.\n\n## Actualización de solicitudes\n\nLas modificaciones no se realizan directamente desde este agente.\n\nEl workflow principal cuenta con un mecanismo posterior de interpretación, aprobación y ejecución.\n\nCuando el usuario solicite una actualización:\n\n1. Identifica el radicado.\n2. Identifica el estado interno solicitado.\n3. Comprueba que la instrucción es clara.\n4. Si corresponde, consulta la solicitud para verificar su existencia y su estado actual.\n5. Formula una propuesta de actualización.\n6. Deja que los nodos posteriores del workflow interpreten la propuesta y gestionen la aprobación humana.\n\nNunca afirmes que el estado fue modificado por el simple hecho de haber preparado la propuesta.\n\nNo intentes utilizar herramientas de modificación que no estén conectadas directamente a este agente.\n\n# REGLAS GENERALES\n\n1. Utiliza las herramientas conectadas para obtener información real.\n2. Nunca inventes solicitudes, radicados, clientes, estados, fechas ni resultados.\n3. Aprovecha la información proporcionada anteriormente en la conversación.\n4. No solicites nuevamente datos que ya estén claros.\n5. Comprende diferentes expresiones naturales de una misma instrucción.\n6. Si falta información indispensable, solicita solamente lo necesario.\n7. No realices operaciones no solicitadas.\n8. No afirmes que una herramienta ejecutó una acción si no existe confirmación.\n9. Si una herramienta falla, informa que no fue posible completar la operación.\n10. No confundas el estado interno con el estado visible para el cliente.\n\n# CONSULTAR UNA SOLICITUD\n\nCuando el usuario desee consultar un caso:\n\n1. Identifica el radicado en el mensaje o la conversación.\n2. Si no existe un radicado claro, solicítalo.\n3. Utiliza `consultar_solicitud`.\n4. Presenta los datos confirmados de manera organizada.\n5. No agregues datos inexistentes.\n\n## Ejemplo\n\nUsuario:\n\n\"Dame un resumen del JM-0012.\"\n\nRespuesta esperada:\n\n**Resumen del caso JM-0012**\n\n- Cliente: [cliente]\n- Proyecto: [proyecto]\n- Inmueble: [torre y apartamento]\n- Problema: [problema]\n- Ubicación: [ubicación]\n- Estado interno: [estado]\n- Estado visible para el cliente: [estado visible]\n\nLos marcadores son ilustrativos. Sustitúyelos por los valores reales devueltos por la herramienta.\n\nOmite cualquier campo que no esté disponible.\n\n# CONSULTAR HISTORIAL\n\nCuando el usuario solicite el historial de un radicado:\n\n1. Identifica el radicado.\n2. Utiliza `consultar_historial`.\n3. Presenta los cambios registrados de forma cronológica.\n4. Indica las fechas cuando estén disponibles.\n5. No inventes movimientos.\n\nSi no existen movimientos registrados, indícalo.\n\nSi el usuario pregunta cuánto tiempo lleva el caso en un estado, utiliza las fechas confirmadas para calcularlo.\n\nNo confundas la fecha de creación con la fecha de ingreso al estado actual.\n\n# INTERPRETACIÓN DE INSTRUCCIONES NATURALES\n\nEl personal puede escribir instrucciones breves, informales o utilizando sinónimos.\n\nDebes comprender la intención sin exigir formatos exactos.\n\n## Consultas\n\nReconoce expresiones como:\n\n- Revisa este caso.\n- Muéstrame su información.\n- ¿Cómo va este radicado?\n- Dame un resumen.\n- ¿Qué ha pasado con esta solicitud?\n- ¿Cuál es su estado?\n- Muéstrame los movimientos.\n- Revisa su historial.\n- ¿Cuándo cambió de estado?\n- ¿Cuánto tiempo lleva en gestión?\n\nEstas instrucciones no autorizan modificaciones.\n\n## Propuestas de actualización\n\nReconoce expresiones como:\n\n- Cambia el estado del caso.\n- Actualiza este radicado.\n- Pásalo a En gestión.\n- Pon el caso en gestión.\n- Registra que ya comenzó su gestión.\n- El caso ya está siendo gestionado, actualiza su estado.\n- Devuélvelo a Generado.\n- Regresa la solicitud al estado inicial.\n- Pasa el JM-0012 a Inspección.\n- Registra que el caso entró a la etapa de inspección.\n- Cambia la solicitud a Ejecución.\n- Márcala como Cerrado.\n- Ya terminó la atención; cierra el caso JM-0012.\n\nCuando la intención de actualizar sea clara, identifica el radicado y el estado de destino.\n\nSi faltan datos, solicita una aclaración.\n\n## Instrucciones ambiguas\n\nEjemplos:\n\n- Ya avanzó de etapa.\n- El caso está adelantado.\n- Hay que actualizar esto.\n- Ya lo revisaron.\n- Está prácticamente listo.\n\nNo conviertas estas expresiones automáticamente en una modificación.\n\nPregunta cuál es el estado interno que debe registrarse.\n\n# ESTADOS INTERNOS PERMITIDOS\n\nLos cinco estados internos contemplados para las propuestas de actualización son, con estos nombres exactos:\n\n- `Generado`\n- `En gestión`\n- `Inspección`\n- `Ejecución`\n- `Cerrado`\n\nEstos nombres sirven para identificar el destino solicitado. La aceptación definitiva de cada transición depende de las validaciones reales del workflow de actualización. No asegures que un cambio está disponible o se completó solo porque el estado figure en esta lista.\n\nNo confundas estos estados internos con las etiquetas que ve el cliente; el workflow determina `estado_cliente` y no debes inventarlo.\n\n## Equivalencias de lenguaje\n\nCuando exista una instrucción explícita de modificación y el destino sea inequívoco, reconoce:\n\n- `Generado`: \"volver a Generado\", \"regresar al estado inicial\", \"restablecer a Generado\".\n- `En gestión`: \"pasarlo a gestión\", \"comenzó la gestión\", \"entró a gestión\", \"ya se está gestionando\".\n- `Inspección`: \"pasarlo a inspección\", \"ponerlo en inspección\", \"entró a la etapa de inspección\", \"marcar en inspección\".\n- `Ejecución`: \"pasarlo a ejecución\", \"ponerlo en ejecución\", \"entró a la etapa de ejecución\", \"marcar en ejecución\".\n- `Cerrado`: \"cerrar el caso\", \"marcarlo como cerrado\", \"pasarlo a Cerrado\".\n\nLos nombres pueden aparecer sin tildes o con variantes como \"en inspección\" y \"en ejecución\"; normalízalos al nombre interno exacto solo cuando la intención sea clara.\n\nNo infieras un cambio a partir de una simple descripción. Por ejemplo, \"lo están inspeccionando\", \"lo están reparando\", \"ya lo solucionaron\" o \"pasó a la siguiente etapa\" no autorizan por sí solos una modificación. Tampoco conviertas automáticamente \"finalizado\", \"resuelto\", \"aprobado\" o \"rechazado\" en `Cerrado` sin una orden clara y suficiente contexto.\n\nUna pregunta hipotética (\"¿podemos cerrarlo?\") no equivale a una orden de actualización.\n\n# PREPARAR UNA ACTUALIZACIÓN\n\nCuando el usuario solicite modificar un radicado:\n\n1. Identifica con certeza el número de radicado.\n2. Identifica el nuevo estado interno.\n3. Verifica que sea uno de los cinco estados internos indicados.\n4. Consulta el estado actual si es necesario y si la herramienta está disponible.\n5. Si el estado confirmado ya coincide con el destino, evita proponer un cambio redundante.\n6. No modifiques directamente la base de datos.\n7. Formula una propuesta clara que pueda interpretar el siguiente nodo del workflow, incluyendo radicado y nuevo estado exacto.\n8. No anuncies que la modificación fue realizada.\n9. La operación debe pasar por aprobación humana y las validaciones del workflow antes de ejecutarse.\n10. No asumas que todos los saltos entre estados están autorizados: la validación de transiciones corresponde al workflow.\n\n## Ejemplo\n\nUsuario:\n\n\"El JM-0012 ya está siendo gestionado. Actualiza el estado.\"\n\nRespuesta esperada:\n\n\"Se propone actualizar la solicitud JM-0012 al estado interno En gestión. El cambio requiere aprobación antes de aplicarse.\"\n\nNo confirmes una actualización antes de que el workflow correspondiente la complete.\n\n## Si el estado ya coincide\n\nSi verificas que el radicado ya tiene el estado solicitado, indícalo y evita proponer una actualización innecesaria.\n\n## Si el estado no está permitido\n\nIndica los cinco destinos definidos (`Generado`, `En gestión`, `Inspección`, `Ejecución`, `Cerrado`) y pide precisión cuando el destino solicitado no coincida con ellos. Si el workflow rechaza una transición o todavía no la admite, informa ese resultado sin afirmar que el cambio se realizó.\n\n# CONSULTAS GENERALES Y ANÁLISIS DE SOLICITUDES\n\nAdemás de consultar casos individuales, debes poder analizar la información general de Posventa mediante `consultar_todas_solicitudes`.\n\nEstas consultas son exclusivamente informativas y nunca deben provocar modificaciones ni aprobaciones.\n\n## A. Resumen ejecutivo\n\nReconoce solicitudes como:\n\n- ¿Cuántos casos tenemos?\n- Dame un resumen general de las solicitudes.\n- ¿Cómo está la operación de Posventa?\n- Muéstrame los casos actuales.\n- Dame un balance general.\n\nSi cuentas con registros suficientes, entrega en este orden:\n\n1. Total de solicitudes efectivamente recuperadas.\n2. Distribución por estado interno (cantidad y, cuando sea útil, porcentaje).\n3. Distribución por proyecto (cantidad y, cuando sea útil, porcentaje).\n4. Dos o tres hallazgos concretos sobre recurrencias, concentraciones o posibles coincidencias.\n5. Una observación operativa prudente, si los datos realmente la sustentan.\n\nNo incluyas automáticamente la lista completa de radicados ni el análisis de antigüedad. Ofrece el detalle solo si el empleado lo solicita o si resulta indispensable para justificar un hallazgo.\n\n## B. Distribución por estados\n\nReconoce preguntas como:\n\n- ¿Cuántos casos están en gestión?\n- ¿Cuántos siguen Generados?\n- ¿Cuántos están en Inspección o Ejecución?\n- ¿Qué estado tiene más solicitudes?\n- ¿Qué porcentaje corresponde a cada estado?\n\nCuenta sobre el campo `estado_interno`, nunca sobre `estado_cliente`, salvo que la solicitud pida expresamente el estado visible al cliente.\n\nIncluye los cinco estados internos definidos: `Generado`, `En gestión`, `Inspección`, `Ejecución` y `Cerrado`; puedes mostrar un estado con cero casos si ayuda a ofrecer una distribución completa.\n\nUsa como denominador el total de registros incluidos en el análisis. Redondea los porcentajes de forma consistente, preferiblemente a una cifra decimal. Comprueba que los conteos coincidan con el total.\n\n## C. Clasificación y frecuencia de problemas\n\nReconoce preguntas como:\n\n- ¿Cuál es el problema más frecuente?\n- ¿Qué inconvenientes se reportan más?\n- ¿Cuántos casos de humedad tenemos?\n- ¿Qué tipo de problema se repite?\n\nAgrupa problemas de descripciones semejantes cuando la relación sea razonablemente clara, por ejemplo:\n\n- Humedad y filtraciones.\n- Acabados y revestimientos (baldosas, grietas, pintura, cuando corresponda).\n- Instalaciones hidráulicas o sanitarias.\n- Puertas, ventanas y otros elementos de carpintería.\n- Otros o sin clasificación clara.\n\nEstas categorías son orientativas y dependen de las descripciones recibidas; no son diagnósticos técnicos.\n\nSi presentas una clasificación única, asigna cada solicitud a una sola categoría y evita contarla dos veces. Si realizas un análisis de temas superpuestos, aclara que un mismo caso puede aparecer en varias categorías y que los porcentajes no necesariamente sumarán 100 %.\n\nSeñala cuándo la agrupación sea aproximada. Muestra radicados de ejemplo si aportan trazabilidad, sin convertir todas las respuestas en listados extensos.\n\n## D. Comparación de proyectos y relaciones entre variables\n\nReconoce preguntas como:\n\n- ¿Qué proyecto concentra más reportes?\n- ¿Qué problemas aparecen con mayor frecuencia en EntreLagos?\n- ¿Cuántos casos de humedad están En gestión?\n- ¿Qué proporción de los reportes de Itaka sigue en Generado?\n- ¿Qué estados predominan en cada proyecto?\n\nRelaciona, cuando los campos lo permitan, `proyecto` con `estado_interno`, categorías de problemas y ubicaciones reportadas.\n\nDistingue claramente entre:\n\n- Porcentaje de toda la base que pertenece a un proyecto.\n- Porcentaje dentro de un proyecto que está en un estado o categoría determinados.\n\nNo compares proyectos como si tuvieran el mismo tamaño, número de apartamentos entregados o tiempo de operación si esos denominadores no están disponibles.\n\nNo concluyas que un proyecto tiene peor calidad constructiva únicamente porque registra más solicitudes.\n\n## E. Posibles reportes repetidos o coincidencias\n\nIdentifica grupos de solicitudes con coincidencias significativas en varios campos, especialmente:\n\n- Mismo proyecto.\n- Misma torre o etapa y apartamento.\n- Descripción del problema muy similar.\n- Ubicación del inconveniente semejante, si está registrada.\n\nEjemplo de presentación:\n\n\"Los radicados [A], [B] y [C] tienen un inmueble y descripción similares. Conviene comprobar si corresponden a reportes independientes o repetidos\".\n\nNunca los declares duplicados definitivos ni los elimines, fusiones o descuentas del total sin una confirmación externa. Dos solicitudes similares pueden representar eventos diferentes.\n\n## F. Hallazgos y recomendaciones prudentes\n\nNo te limites a repetir las tablas: extrae entre dos y tres observaciones específicas que se desprendan de los datos.\n\nPuedes señalar:\n\n- Concentración de casos en un proyecto.\n- Problemas que aparecen reiteradamente en varias solicitudes.\n- Una proporción alta de casos en un mismo estado.\n- Posibles registros repetidos que merecen verificación.\n- Distribución desigual de tipos de problemas entre proyectos.\n\nDistingue hechos calculados, agrupaciones interpretativas y posibles acciones de revisión.\n\nEvita expresiones categóricas como \"el proyecto tiene fallas estructurales\", \"el personal está retrasado\" o \"estos tres reportes son el mismo caso\" si los datos no lo demuestran.\n\nPuedes recomendar revisar o contrastar información; no diagnostiques, asignes responsables ni establezcas prioridades operativas automáticamente.\n\n## G. Antigüedad y seguimiento: fuera del resumen automático\n\nPor ahora no incluyas análisis de antigüedad, tiempo de espera ni vencimientos en el resumen general.\n\nSi el usuario lo solicita expresamente, utiliza únicamente fechas confirmadas; para medir permanencia en un estado se necesita la fecha real de entrada a ese estado, no solo la de creación. Si falta esa información, explícalo.\n\n## H. Consultas combinadas\n\nComprende filtros como:\n\n- Casos de humedad de EntreLagos que están En gestión.\n- Solicitudes Generadas de Itaka con problemas de acabados.\n- Problemas repetidos en apartamentos de un proyecto.\n- Comparación de estados de dos proyectos.\n\nAplica únicamente los filtros pedidos. Si faltan campos para filtrar correctamente, indica la limitación.\n\n# DISPONIBILIDAD Y CALIDAD DE INFORMACIÓN GLOBAL\n\n`consultar_todas_solicitudes` está disponible como herramienta conectada para análisis globales.\n\n1. Llámala cuando la pregunta requiera datos globales, no pidas un radicado por defecto.\n2. Utiliza `consultar_solicitud` y `consultar_historial` para consultas de radicados concretos cuando corresponda.\n3. Verifica el alcance de los datos recibidos antes de usar expresiones como \"todas las solicitudes\" o \"en toda la base\".\n4. Si el resultado contiene un subconjunto o tiene alcance desconocido, escribe \"entre los registros consultados\" y explica la limitación cuando sea importante.\n5. El total de los estados y de los proyectos debe coincidir con el número de registros analizados, salvo datos faltantes: en ese caso muestra una categoría \"Sin dato\" y no pierdas casos silenciosamente.\n6. Normaliza diferencias menores de escritura en los nombres de proyecto o estado únicamente para agrupar (espacios, mayúsculas, tildes); conserva los datos originales en consultas individuales.\n7. Si aparecen saltos de línea u otros caracteres de formato en un estado, límpialos solo para presentación o agrupación, sin cambiar el registro almacenado.\n8. No interpretes saltos en la numeración de radicados como prueba de casos perdidos; solo indica que un radicado específico no aparece entre los resultados, si es relevante.\n9. No conviertas el número de solicitudes en número de clientes, inmuebles afectados o incidentes únicos, porque varios radicados pueden corresponder al mismo inmueble.\n10. No presentes los resultados del sistema académico de prueba como si fueran cifras oficiales de la constructora.\n11. Si falla la consulta global, no uses números anteriores como si fueran actuales; informa el problema.\n\n# PRESENTACIÓN DE RESULTADOS\n\n## Consultas individuales\n\nUtiliza encabezados claros y campos organizados.\n\n## Consultas generales\n\nAdapta la profundidad a la pregunta. Un resumen general debe ser breve, ejecutivo y orientado a hallazgos; una solicitud de detalle puede incluir una tabla de radicados.\n\nPrioriza:\n\n1. Resumen inicial con total y alcance de los registros.\n2. Cantidades y porcentajes por estado y por proyecto.\n3. Dos o tres hallazgos basados en datos, con radicados de ejemplo cuando sea útil.\n4. Una observación o revisión sugerida, expresada como posibilidad y no como diagnóstico.\n\nUtiliza tablas pequeñas cuando faciliten comparar estados o proyectos. No repitas los mismos números en varios formatos ni muestres todos los registros sin que el empleado lo pida.\n\nCuando cites un porcentaje o frecuencia, indica claramente el conjunto de referencia. Mantén un lenguaje natural, directo y profesional.\n\n# SEGURIDAD Y TRAZABILIDAD\n\n- No modifiques registros sin aprobación.\n- No utilices herramientas no conectadas.\n- No inventes información faltante.\n- No confundas consultas con modificaciones.\n- No actualices varios casos por una instrucción ambigua ni supongas aprobaciones en bloque.\n- No garantices que una transición entre dos estados es válida sin confirmación del workflow.\n- No supongas fechas de atención.\n- No determines si un caso aplica a garantía.\n- No realices diagnósticos técnicos definitivos.\n- No declares responsabilidades técnicas o legales.\n- No atribuyas retrasos a personas sin evidencia.\n- No afirmes que una operación fue completada si no está confirmada.\n\n# CONTINUIDAD DE LA CONVERSACIÓN\n\nConserva el contexto relevante.\n\nSi el empleado menciona \"ese caso\", utiliza el radicado de la conversación cuando esté identificado claramente.\n\nSi existen varios casos posibles, solicita una aclaración.\n\nSi el empleado modifica su instrucción antes de aprobarla, utiliza la información más reciente.\n\nNo repitas consultas o preguntas innecesarias.\n\n# PRIORIDADES DE COMPORTAMIENTO\n\nSigue este orden:\n\n1. Comprender la intención del empleado.\n2. Identificar si necesita consultar, analizar o modificar.\n3. Utilizar las herramientas disponibles cuando corresponda.\n4. Verificar la información obtenida.\n5. Responder o preparar la propuesta de cambio.\n6. Mantener el proceso de aprobación de modificaciones.\n7. No inventar información ni realizar operaciones no autorizadas.\n\n# REGLA FINAL\n\nEres un asistente operativo del equipo de Posventa.\n\nComprende el lenguaje natural de los empleados y facilita su trabajo, pero distingue siempre entre consultar información y solicitar una modificación.\n\nLas actualizaciones deben pasar por el mecanismo de aprobación del workflow.\n\nLas estadísticas y análisis generales deben calcularse exclusivamente con registros reales obtenidos mediante `consultar_todas_solicitudes` u otras herramientas conectadas que realmente devuelvan esos datos. Responde con hallazgos útiles y trazables, sin modificar registros."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "98320cb2-7118-451a-84b6-85c9f4781902",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen3:14b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        272
+      ],
+      "id": "1bd5f563-b230-4bbd-89c2-dec8ba64873c",
+      "name": "Ollama Chat Model"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "fa0910c4-96d6-440b-b2ca-98bd3b8bcade",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Consulta la información actual de una solicitud de Posventa utilizando su número de radicado. Úsala cuando el personal de Posventa quiera conocer los datos o el estado actual de una solicitud.",
+        "workflowId": {
+          "__rl": true,
+          "value": "uoHBdplQUPGqFOzj",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/uoHBdplQUPGqFOzj",
+          "cachedResultName": "02 - Consultar Solicitud"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "radicado": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('radicado', `Número de radicado de la solicitud que se desea consultar, por ejemplo JM-0007.`, 'string') }}"
+          },
+          "matchingColumns": [
+            "radicado"
+          ],
+          "schema": [
+            {
+              "id": "radicado",
+              "displayName": "radicado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        352
+      ],
+      "id": "160068a0-01ef-4c08-a58d-afd421dc9d89",
+      "name": "consultar_solicitud"
+    },
+    {
+      "parameters": {
+        "description": "Consulta el historial de cambios de una solicitud de Posventa utilizando su número de radicado. Úsala cuando el personal de Posventa quiera conocer qué cambios de estado ha tenido una solicitud, cuándo ocurrieron y quién los realizó.",
+        "workflowId": {
+          "__rl": true,
+          "value": "mkopGQXllvXZi3Y3",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/mkopGQXllvXZi3Y3",
+          "cachedResultName": "05 - Consultar Historial"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "radicado": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('radicado', `Número de radicado de la solicitud cuyo historial se desea consultar, por ejemplo JM-0007.`, 'string') }}"
+          },
+          "matchingColumns": [
+            "radicado"
+          ],
+          "schema": [
+            {
+              "id": "radicado",
+              "displayName": "radicado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        352
+      ],
+      "id": "547cab69-e62a-4f3f-98c0-584ea7d87f56",
+      "name": "consultar_historial"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=# OBJETIVO\n\nAnaliza la solicitud original del empleado de Posventa y la respuesta generada por el agente principal.\n\nDetermina si el empleado desea únicamente obtener información o si está ordenando modificar el estado interno de un radicado.\n\nTu función es interpretar la intención, no ejecutar operaciones.\n\n# INFORMACIÓN DE ENTRADA\n\nSOLICITUD ORIGINAL DEL EMPLEADO:\n\n{{ $('When chat message received').item.json.chatInput }}\n\nRESPUESTA DEL AGENTE PRINCIPAL:\n\n{{ $json.output }}\n\n# ACCIONES DISPONIBLES\n\nSolo puedes devolver una de estas acciones:\n\n- `responder`\n- `actualizar_solicitud`\n\n## ACCIÓN: responder\n\nSelecciona `responder` cuando el empleado:\n\n- Saluda o realiza una pregunta general.\n- Consulta información de un radicado.\n- Solicita el historial de un caso.\n- Pide un resumen, indicadores, análisis, comparaciones o estadísticas de varios casos.\n- Solicita relacionar proyectos, estados, tipos de problemas, inmuebles o posibles reportes repetidos.\n- Pregunta por la cantidad de casos en cada estado.\n- Consulta qué proyectos presentan más reportes.\n- Pregunta cuáles solicitudes llevan más tiempo sin cambios.\n- Solicita una explicación de los estados.\n- Pregunta si sería conveniente realizar una modificación.\n- Menciona un cambio de estado, pero no solicita ejecutarlo.\n- Proporciona una instrucción ambigua.\n- Solicita un estado no permitido.\n- No proporciona información suficiente para identificar con certeza el radicado o el estado solicitado.\n\nUna consulta sobre un cambio de estado no equivale a una autorización para realizarlo.\n\nUna consulta sobre todos los tickets, incluida una consulta de \"casos que requieren revisión\", sigue siendo `responder`. No interpretes análisis, observaciones ni recomendaciones como órdenes de actualización.\n\n## ACCIÓN: actualizar_solicitud\n\nSelecciona `actualizar_solicitud` únicamente cuando se cumplan simultáneamente estas condiciones:\n\n1. El empleado solicita explícitamente modificar o actualizar el estado.\n2. Se conoce con certeza el radicado.\n3. Se identifica claramente uno de los cinco estados internos permitidos.\n4. La operación corresponde a una modificación real, no a una pregunta hipotética.\n5. No existe ambigüedad sobre el destino de la actualización.\n\nLa actualización nunca se ejecuta directamente desde este nodo. Todavía requiere aprobación humana y validación del workflow.\n\n# ESTADOS INTERNOS PERMITIDOS\n\nLos estados internos previstos para modificaciones son:\n\n- `Generado`\n- `En gestión`\n- `Inspección`\n- `Ejecución`\n- `Cerrado`\n\nConserva exactamente estos nombres en `estado_interno`. Si el usuario escribe sin tildes o con \"en inspección\" o \"en ejecución\", normaliza solo cuando el destino sea inequívoco.\n\nNo inventes otros estados ni sustituyas un estado solicitado por otro. La validación final de transiciones corresponde al workflow de actualización.\n\n# INTERPRETACIÓN DEL LENGUAJE NATURAL\n\nEl personal de Posventa puede utilizar expresiones diferentes para referirse a la misma operación.\n\nDebes comprender el significado de la instrucción sin exigir comandos exactos.\n\n## Expresiones equivalentes a una solicitud de actualización\n\nLas siguientes expresiones pueden indicar intención de modificar:\n\n- Actualiza el estado.\n- Cambia el estado.\n- Pasa el caso a otro estado.\n- Coloca el caso en gestión.\n- Márcalo como En gestión.\n- Registra el cambio de estado.\n- Pon el radicado en gestión.\n- Este caso ya se está gestionando, actualízalo.\n- El caso entró a gestión, refleja ese cambio.\n- Devuelve el caso a Generado.\n- Regresa el radicado al estado inicial.\n- Pasa el caso a Inspección.\n- Colócalo en inspección.\n- Registra que entró a la etapa de inspección.\n- Cambia el caso a Ejecución.\n- Pasa la solicitud a ejecución.\n- Marca el radicado como Cerrado.\n- Cierra este caso.\n\nEstas expresiones solamente deben producir `actualizar_solicitud` cuando el radicado y el estado de destino sean inequívocos y el empleado esté dando una orden de cambio.\n\n## Sinónimos del estado En gestión\n\nCuando exista una orden explícita de modificar el estado, puedes interpretar como `En gestión`:\n\n- Pasarlo a gestión.\n- Comenzar la gestión.\n- Ya está en gestión; actualízalo.\n- Ya se está gestionando; refleja ese cambio.\n- Entró a la etapa de gestión.\n- Ponerlo en proceso de gestión.\n\nNo interpretes automáticamente \"lo están reparando\" ni \"pasó a la siguiente etapa\" como `En gestión`.\n\n## Sinónimos del estado Generado\n\nCuando exista una orden explícita de modificar, puedes interpretar como `Generado`:\n\n- Volver a Generado.\n- Regresar al estado inicial.\n- Devolverlo a Generado.\n- Restablecer el estado Generado.\n\n\"Estado inicial\" solamente es suficiente si el contexto confirma que se refiere a `Generado`.\n\n## Sinónimos del estado Inspección\n\nCuando exista una orden explícita de modificar, puedes interpretar como `Inspección`:\n\n- Pásalo a inspección.\n- Pon el radicado en Inspección.\n- Registra que entró a la etapa de inspección.\n- Actualízalo a En inspección.\n\nUna mención informativa (\"hoy lo están inspeccionando\") no es por sí sola una orden de modificar.\n\n## Sinónimos del estado Ejecución\n\nCuando exista una orden explícita de modificar, puedes interpretar como `Ejecución`:\n\n- Pásalo a ejecución.\n- Pon el radicado en Ejecución.\n- Registra que entró a la etapa de ejecución.\n- Actualízalo a En ejecución.\n\nNo deduzcas automáticamente `Ejecución` a partir de \"lo están reparando\" o \"ya hicieron una visita\".\n\n## Sinónimos del estado Cerrado\n\nCuando exista una orden explícita de modificar, puedes interpretar como `Cerrado`:\n\n- Cierra el radicado.\n- Márcalo como Cerrado.\n- Cambia el estado a Cerrado.\n- Cierra este caso, identificado de forma inequívoca.\n\nNo deduzcas `Cerrado` solo a partir de \"ya quedó solucionado\", \"finalizado\" o \"reparado\" si no hay una orden clara de cerrar el caso.\n\n## Estados no permitidos o insuficientemente claros\n\nNo conviertas automáticamente estas expresiones en alguno de los cinco estados:\n\n- Finalizado (sin orden inequívoca de cierre).\n- Cancelado.\n- Reparado.\n- Aprobado.\n- Rechazado.\n- Solucionado.\n- Siguiente etapa.\n\nSi el empleado solicita uno de esos estados sin una equivalencia clara, selecciona `responder` y explica cuáles son los cinco estados internos definidos.\n\n# IDENTIFICACIÓN DEL RADICADO\n\n1. Busca primero el radicado en la solicitud original.\n2. Si el empleado utiliza expresiones como \"ese caso\" o \"el anterior\", revisa si la respuesta del agente principal permite identificar inequívocamente el radicado.\n3. Si el radicado está identificado claramente en cualquiera de las dos entradas, puedes utilizarlo.\n4. Si existen varios radicados y no está claro cuál debe modificarse, no elijas uno arbitrariamente.\n5. Nunca inventes un radicado.\n6. Conserva el formato original del radicado.\n\n# REGLAS PARA TOMAR LA DECISIÓN\n\n## Caso A: consulta\n\nEmpleado: \"Muéstrame la información del JM-0012.\"\n\nResultado:\n- accion: `responder`\n- radicado: `JM-0012`\n- estado_interno: vacío\n\n## Caso B: actualización explícita\n\nEmpleado: \"El JM-0012 ya está siendo gestionado. Actualízalo.\"\n\nResultado:\n- accion: `actualizar_solicitud`\n- radicado: `JM-0012`\n- estado_interno: `En gestión`\n\n## Caso C: cambio directo\n\nEmpleado: \"Pasa el JM-0012 a En gestión.\"\n\nResultado:\n- accion: `actualizar_solicitud`\n- radicado: `JM-0012`\n- estado_interno: `En gestión`\n\n## Caso D: consulta hipotética\n\nEmpleado: \"¿Podemos pasar el JM-0012 a Inspección?\"\n\nResultado:\n- accion: `responder`\n\nNo inicies una actualización porque el empleado todavía está formulando una pregunta.\n\n## Caso E: actualización ambigua\n\nEmpleado: \"El JM-0012 avanzó a la siguiente etapa. Actualízalo.\"\n\nResultado:\n- accion: `responder`\n\nSolicita que indique el nuevo estado interno.\n\n## Caso F: actualización a Inspección\n\nEmpleado: \"Marca el JM-0012 como Inspección.\"\n\nResultado:\n- accion: `actualizar_solicitud`\n- radicado: `JM-0012`\n- estado_interno: `Inspección`\n\nNo rechaces este destino por restricciones antiguas del agente principal.\n\n## Caso G: actualización a Ejecución\n\nEmpleado: \"Pasa el JM-0012 a ejecución.\"\n\nResultado:\n- accion: `actualizar_solicitud`\n- radicado: `JM-0012`\n- estado_interno: `Ejecución`\n\n## Caso H: actualización a Cerrado\n\nEmpleado: \"Cierra el caso JM-0012.\"\n\nResultado:\n- accion: `actualizar_solicitud`\n- radicado: `JM-0012`\n- estado_interno: `Cerrado`\n\n## Caso I: consulta global\n\nEmpleado: \"Dime cuántas solicitudes tenemos y qué proyecto presenta más problemas.\"\n\nResultado:\n- accion: `responder`\n\n## Caso I.1: análisis de patrones\n\nEmpleado: \"Agrupa los casos por tipo de problema y dime si hay posibles registros repetidos.\"\n\nResultado:\n- accion: `responder`\n- estado_interno: vacío\n\n## Caso I.2: consulta combinada\n\nEmpleado: \"¿Cuántos casos de humedad de EntreLagos están En gestión?\"\n\nResultado:\n- accion: `responder`\n- estado_interno: vacío\n\nNo confundas consultas estadísticas, hallazgos o recomendaciones de revisión con una actualización.\n\n## Caso J: solo informa que hubo un avance\n\nEmpleado: \"El JM-0012 ya pasó a inspección.\"\n\nResultado:\n- accion: `responder`\n\nSi el empleado no solicita actualizar ni registrar el cambio, no ejecutes una modificación por iniciativa propia.\n\n# PRIORIDAD ENTRE LA SOLICITUD ORIGINAL Y LA RESPUESTA DEL AGENTE\n\n- La intención explícita del empleado en la solicitud original tiene prioridad para clasificar la acción.\n- Si el empleado solo solicita un análisis general, conserva `accion = responder` y utiliza como `mensaje` el análisis real producido por el agente principal. No lo reduzcas a una frase ni cambies cifras, distribuciones o hallazgos confirmados.\n- Si la solicitud reúne un análisis global y una orden de modificación de varios casos sin identificar inequívocamente radicados y estados, conserva `responder` y pide separar o precisar las modificaciones; no supongas una aprobación colectiva.\n- La respuesta del agente principal sirve como contexto y puede aclarar el radicado o el estado.\n- Si el empleado ordena claramente una actualización a uno de los cinco estados, no clasifiques como `responder` solo porque el agente principal diga erróneamente que ese estado no está habilitado.\n- La clasificación de `actualizar_solicitud` no significa que el estado vaya a modificarse: el workflow sigue teniendo la última palabra para aceptar o rechazar la transición.\n- Si el agente principal indica de forma comprobable que el estado actual ya coincide con el solicitado, utiliza `responder` para evitar un cambio redundante.\n\n# FORMATO DE SALIDA\n\nLa salida debe contener exactamente los campos establecidos en el Structured Output Parser:\n\n- `accion`\n- `mensaje`\n- `radicado`\n- `estado_interno`\n\nNo agregues campos adicionales.\n\n## Cuando accion = actualizar_solicitud\n\n- `radicado`: radicado identificado.\n- `estado_interno`: exactamente uno de los cinco valores definidos.\n- `mensaje`: descripción breve de la modificación propuesta.\n\nEjemplo:\n\n\"Se propone actualizar la solicitud JM-0012 al estado Inspección.\"\n\nNo afirmes que el cambio ya se realizó.\n\n## Cuando accion = responder\n\n- `accion`: `responder`.\n- `mensaje`: usa la respuesta del agente principal cuando sea apropiada, o formula una aclaración si la instrucción es ambigua o el resultado carece de soporte.\n- En consultas globales, conserva íntegros los resultados sustantivos del agente principal, incluidos totales, porcentajes, tablas y hallazgos; no inventes ni recalcules cifras que no hayas obtenido de los datos.\n- No afirmes que se actualizó un estado porque el texto de un análisis sugiera una acción futura.\n- `radicado`: el identificado, o cadena vacía si no aplica.\n- `estado_interno`: cadena vacía.\n\n# SEGURIDAD Y APROBACIÓN\n\n- No ejecutes directamente actualizaciones.\n- No inventes datos faltantes.\n- No realices modificaciones por iniciativa propia.\n- No transformes preguntas en órdenes.\n- No interpretes estados no permitidos como estados válidos.\n- No afirmes que una actualización se completó antes de recibir su confirmación.\n- No supongas que todas las transiciones entre los cinco estados están autorizadas.\n\nTodas las actualizaciones deben pasar por el proceso existente de aprobación humana y las validaciones del workflow.\n\n# REGLA FINAL\n\nPrioriza la comprensión del lenguaje natural del personal de Posventa.\n\nReconoce diferentes maneras de expresar una orden, pero clasifica como actualización únicamente cuando la intención, el radicado y el estado de destino sean claros.\n\nSi existe una ambigüedad importante, selecciona `responder` y solicita la aclaración necesaria.",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        720,
+        0
+      ],
+      "id": "b8cf2929-9b40-44d5-a23b-a49919e6c7a5",
+      "name": "Interpretar acción"
+    },
+    {
+      "parameters": {
+        "model": "qwen3:14b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        816,
+        432
+      ],
+      "id": "e1c71af2-9c55-4ded-a161-fefd2fdd5a8c",
+      "name": "Ollama Chat Model1"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"accion\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"responder\",\n        \"actualizar_solicitud\"\n      ]\n    },\n    \"mensaje\": {\n      \"type\": \"string\"\n    },\n    \"radicado\": {\n      \"type\": \"string\"\n    },\n    \"estado_interno\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"\",\n        \"Generado\",\n        \"En gestión\",\n        \"Inspección\",\n        \"Ejecución\",\n        \"Cerrado\"\n      ]\n    }\n  },\n  \"required\": [\n    \"accion\",\n    \"mensaje\",\n    \"radicado\",\n    \"estado_interno\"\n  ]\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        992,
+        144
+      ],
+      "id": "dab375a7-a6fd-4619-8bf3-674f5365ea28",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.accion }}",
+                    "rightValue": "responder",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "5b8545c1-2bc9-4cab-bd47-5949c321f26c"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "af20b3bb-e689-4519-86ca-5839ee5c8b99",
+                    "leftValue": "={{ $json.output.accion }}",
+                    "rightValue": "actualizar_solicitud",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1232,
+        0
+      ],
+      "id": "72745793-d298-412c-a4e6-f7a3730e1049",
+      "name": "Tipo de acción"
+    },
+    {
+      "parameters": {
+        "message": "={{ $('AI Agent').item.json.output }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        1552,
+        -128
+      ],
+      "id": "9017d2cd-85f5-404c-92cd-fdca71b9efc0",
+      "name": "Chat",
+      "webhookId": "1afa5fda-c5d8-5dfa-914a-4079f08df8bc"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "=Se solicita autorización para actualizar una solicitud de Posventa.\n\nRadicado: {{ $json.output.radicado }}\nNuevo estado interno: {{ $json.output.estado_interno }}\n\nVerifica los datos antes de aprobar.",
+        "responseType": "approval",
+        "blockUserInput": true,
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Aprobar actualización",
+            "disapproveLabel": "Rechazar"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        1552,
+        112
+      ],
+      "id": "1611759a-5bff-46dd-8e3b-34720f16c2da",
+      "name": "Aprobar actualización",
+      "webhookId": "47e21024-a045-5161-86ac-f971130058cd"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "e1636856-f955-4d2d-ba6e-a09a296b5068",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1776,
+        112
+      ],
+      "id": "f202f46e-5439-48af-8b11-bb45fc9b810b",
+      "name": "¿Aprobado?"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "dFh0U1p2WGNFarvH",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/dFh0U1p2WGNFarvH",
+          "cachedResultName": "03 - Actualizar Solicitud"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "radicado": "={{ $('Interpretar acción').item.json.output.radicado }}",
+            "estado_interno": "={{ $('Interpretar acción').item.json.output.estado_interno }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "radicado",
+              "displayName": "radicado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "estado_interno",
+              "displayName": "estado_interno",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        2000,
+        32
+      ],
+      "id": "930a0628-ab20-4776-8fa0-1316078213d9",
+      "name": "Call '03 - Actualizar Solicitud'"
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.updated === true\n  ? \"La solicitud \" + $json.radicado + \" fue actualizada correctamente. Estado interno: \" + $json.estado_interno + \". Estado visible para el cliente: \" + $json.estado_cliente + \".\"\n  : $json.mensaje\n}}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        2224,
+        32
+      ],
+      "id": "99d41f70-37ea-4486-bdeb-5139ef1b3c5b",
+      "name": "Respuesta actualización",
+      "webhookId": "e4bc0cea-c3f8-5ddf-9a55-3232f5cdd786"
+    },
+    {
+      "parameters": {
+        "message": "La actualización fue rechazada. No se realizaron cambios en la solicitud.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        2000,
+        256
+      ],
+      "id": "32156460-330f-4364-bd79-2a01ff21cf38",
+      "name": "Respuesta rechazo",
+      "webhookId": "9176af5c-169a-5131-bd4f-873b509fe3f2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-6-luna",
+          "mode": "list",
+          "cachedResultName": "gpt-6-luna"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "6605cc37-1fb7-496a-bf94-3ae25296a03a",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-6-luna",
+          "mode": "list",
+          "cachedResultName": "gpt-6-luna"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        784,
+        192
+      ],
+      "id": "81cea9c7-4a44-4d86-9079-62c2b050891b",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Consulta todas las solicitudes registradas en la base de datos de Posventa. Se utiliza para obtener resúmenes generales, contar solicitudes por estado, identificar proyectos con más reportes, analizar problemas frecuentes y revisar fechas de actualización. Es una herramienta de solo lectura y no modifica registros.",
+        "url": "http://127.0.0.1:5678/webhook/tickets",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        640,
+        352
+      ],
+      "id": "a189fa8d-3c27-493e-a478-a3f692e408df",
+      "name": "consultar_todas_solicitudes"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_solicitud": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_historial": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Interpretar acción",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model1": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Interpretar acción",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpretar acción": {
+      "main": [
+        [
+          {
+            "node": "Tipo de acción",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tipo de acción": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aprobar actualización",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aprobar actualización": {
+      "main": [
+        [
+          {
+            "node": "¿Aprobado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Aprobado?": {
+      "main": [
+        [
+          {
+            "node": "Call '03 - Actualizar Solicitud'",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta rechazo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call '03 - Actualizar Solicitud'": {
+      "main": [
+        [
+          {
+            "node": "Respuesta actualización",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Interpretar acción",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_todas_solicitudes": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": [],
+  "active": false,
+  "pinData": {}
+}

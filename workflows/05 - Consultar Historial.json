@@ -1,0 +1,237 @@
+{
+  "id": "mkopGQXllvXZi3Y3",
+  "name": "05 - Consultar Historial",
+  "description": null,
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "radicado"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2ca3a294-b2db-4053-b264-736ca58918ab",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "REEMPLAZAR_HISTORIAL_POSVENTA",
+          "mode": "list",
+          "cachedResultName": "historial_posventa"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "radicado",
+              "keyValue": "={{ $json.radicado }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "29dd6fa5-230b-4b34-a7ff-7172df0e3749",
+      "name": "Get row(s)",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "effea550-7a34-4b90-bdaf-6d831aa4d7cc",
+              "leftValue": "={{ $json.radicado }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "a18f3e3b-ef5c-4bbb-81e4-9f941013902f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "historial",
+        "include": "specifiedFields",
+        "fieldsToInclude": "radicado,tipo_evento,estado_interno_anterior,estado_interno_nuevo,estado_cliente_anterior,estado_cliente_nuevo,actor,detalle,fecha",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "a50791eb-4242-4043-a196-a690f4230a0a",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1b8764b-12c8-4b4d-9737-704408681d67",
+              "name": "success",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "fc118f80-7092-4df2-b0f8-72bebe8b7aaa",
+              "name": "radicado",
+              "value": "={{ $('When Executed by Another Workflow').item.json.radicado }}",
+              "type": "string"
+            },
+            {
+              "id": "2f21de9d-2c2a-444d-bf79-d66201db79a5",
+              "name": "historial",
+              "value": "={{ $json.historial }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "69db4873-f3e7-4f87-8f0b-a43f0abe9bcd",
+      "name": "Respuesta historial"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d8b3a0cd-34d8-4836-af81-4f21f140f090",
+              "name": "success",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "572e5e7a-01b7-40d5-897e-d88c07d21730",
+              "name": "radicado",
+              "value": "={{ $('When Executed by Another Workflow').item.json.radicado }}",
+              "type": "string"
+            },
+            {
+              "id": "b3e5ee15-eff2-45d0-8d5d-2a01f4c67c40",
+              "name": "mensaje",
+              "value": "No se encontró historial para ese radicado.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        96
+      ],
+      "id": "6b3b9f9f-f7a5-48f5-a81a-5679375f28a9",
+      "name": "Respuesta sin historial"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta sin historial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Respuesta historial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": [],
+  "active": false,
+  "pinData": {}
+}

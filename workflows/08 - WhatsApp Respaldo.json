@@ -1,0 +1,166 @@
+{
+  "id": "JJW2HIpj04tkRUfQ",
+  "name": "08 - WhatsApp Respaldo",
+  "description": null,
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "c1d411cb-0839-43c1-ad22-065323085302",
+      "name": "WhatsApp Trigger",
+      "webhookId": "72d3036a-c5ea-57b2-8f75-314d64b32603"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "REEMPLAZAR_PHONE_NUMBER_ID",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger').item.json.messages[0].from }}",
+        "textBody": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        752,
+        -16
+      ],
+      "id": "cf44228e-8786-4e60-b277-c560810d940a",
+      "name": "Send message",
+      "webhookId": "6fa06e3b-d3bc-556f-893a-9ae8e72f7b20"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "55a638fc-b7f4-49d6-9479-af6abcb7546d",
+              "leftValue": "={{ $json.messages?.[0]?.text?.body ?? '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        16,
+        0
+      ],
+      "id": "817aadf5-76d3-41e4-8abd-a5a9499cc0aa",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('WhatsApp Trigger').item.json.messages[0].text.body }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Eres un asistente virtual de atención al cliente especializado en posventa de viviendas.  Responde en español, de manera clara, amable y concisa.  No inventes información, números de solicitudes ni estados de garantía.  Si no tienes información suficiente, explica que necesitas más datos.  No incluyas razonamientos internos en la respuesta."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        416,
+        -16
+      ],
+      "id": "be75ff40-331c-44ba-8ba7-cacfc21a5565",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "qwen3:14b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        352,
+        192
+      ],
+      "id": "ed3b3851-aeb0-4d6f-97f7-79053a682804",
+      "name": "Ollama Chat Model"
+    }
+  ],
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": [],
+  "active": false,
+  "pinData": {}
+}

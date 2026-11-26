@@ -1,0 +1,27 @@
+# Entornos, cachés y dependencias locales
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+# Configuración privada
+.env
+.env.*
+!.env.example
+**/secrets.toml
+**/config_demo.ps1
+Claves.txt
+LlaveApi.txt
+CloudaFare.txt
+*.pem
+*.key
+# Datos locales y copias privadas
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+datos_demo/
+datos_admin/
+n8n_data/
+# Sistema operativo
+.DS_Store
+Thumbs.db

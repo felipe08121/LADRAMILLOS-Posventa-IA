@@ -1,0 +1,86 @@
+{
+  "tickets_posventa": [
+    {
+      "nombre": "radicado",
+      "tipo": "string"
+    },
+    {
+      "nombre": "session_id",
+      "tipo": "string"
+    },
+    {
+      "nombre": "proyecto",
+      "tipo": "string"
+    },
+    {
+      "nombre": "torre_etapa",
+      "tipo": "string"
+    },
+    {
+      "nombre": "apartamento",
+      "tipo": "string"
+    },
+    {
+      "nombre": "problema",
+      "tipo": "string"
+    },
+    {
+      "nombre": "ubicacion",
+      "tipo": "string"
+    },
+    {
+      "nombre": "estado_interno",
+      "tipo": "string"
+    },
+    {
+      "nombre": "estado_cliente",
+      "tipo": "string"
+    },
+    {
+      "nombre": "canal",
+      "tipo": "string"
+    },
+    {
+      "nombre": "nombre_cliente",
+      "tipo": "string"
+    }
+  ],
+  "historial_posventa": [
+    {
+      "nombre": "radicado",
+      "tipo": "string"
+    },
+    {
+      "nombre": "tipo_evento",
+      "tipo": "string"
+    },
+    {
+      "nombre": "estado_interno_anterior",
+      "tipo": "string"
+    },
+    {
+      "nombre": "estado_interno_nuevo",
+      "tipo": "string"
+    },
+    {
+      "nombre": "estado_cliente_anterior",
+      "tipo": "string"
+    },
+    {
+      "nombre": "estado_cliente_nuevo",
+      "tipo": "string"
+    },
+    {
+      "nombre": "actor",
+      "tipo": "string"
+    },
+    {
+      "nombre": "detalle",
+      "tipo": "string"
+    },
+    {
+      "nombre": "fecha",
+      "tipo": "string"
+    }
+  ]
+}

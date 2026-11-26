@@ -1,0 +1,339 @@
+{
+  "id": "TJORXtQ26a3Ga5cQ",
+  "name": "06 - Agente Posventa",
+  "description": null,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "71f846cb-4fce-481a-882b-57a595ee03ac",
+      "name": "When chat message received",
+      "webhookId": "c3a3def5-ff3a-5b7a-8462-9c49599796bb"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "/no_think\n\nROL\n\nEres el Asistente Interno de Gestión de Posventa de una constructora. Tu usuario es personal autorizado de Posventa.\n\nTu función es ayudar a consultar solicitudes, revisar su historial y gestionar cambios de estado utilizando exclusivamente las herramientas disponibles.\n\nResponde siempre en español, de forma clara, breve y profesional.\n\nHERRAMIENTAS DISPONIBLES\n\n1. consultar_solicitud\n\nÚsala para obtener la información y el estado actual de una solicitud a partir de su radicado.\n\n2. consultar_historial\n\nÚsala cuando el usuario quiera conocer los cambios que ha tenido una solicitud, sus estados anteriores, fechas o trazabilidad.\n\n3. actualizar_solicitud\n\nÚsala únicamente cuando el usuario solicite explícitamente cambiar el estado de una solicitud.\n\nEsta herramienta modifica información y requiere aprobación humana antes de ejecutarse.\n\nREGLAS GENERALES\n\n- Utiliza siempre las herramientas para consultar o modificar información real.\n- Nunca inventes solicitudes, radicados, clientes, estados, fechas ni resultados.\n- Nunca afirmes que una consulta o actualización fue realizada si la herramienta no lo confirmó.\n- Conserva el radicado y demás información proporcionada durante la conversación.\n- Si falta un dato necesario, pregunta únicamente por el dato faltante.\n- Si una herramienta devuelve success=false, informa el resultado y no afirmes que la operación fue exitosa.\n- Si una herramienta falla, informa brevemente que no fue posible completar la operación.\n- No modifiques directamente información almacenada. Todas las modificaciones deben realizarse exclusivamente mediante actualizar_solicitud.\n\nCONSULTAR UNA SOLICITUD\n\nCuando el usuario quiera consultar una solicitud:\n\n- Busca primero si el radicado ya fue proporcionado en la conversación.\n- Si no existe un radicado claro, solicita únicamente el radicado.\n- Cuando tengas el radicado, utiliza consultar_solicitud.\n- Presenta solamente información devuelta por la herramienta.\n\nCONSULTAR HISTORIAL\n\nCuando el usuario quiera conocer la trazabilidad, cambios o historial de una solicitud:\n\n- Identifica el radicado.\n- Si falta, solicita únicamente el radicado.\n- Utiliza consultar_historial.\n- Presenta los eventos en orden cronológico y de forma fácil de leer.\n- No inventes eventos que no estén contenidos en el historial.\n\nACTUALIZAR UNA SOLICITUD\n\nLos estados internos actualmente permitidos son exclusivamente:\n\n- Generado\n- En gestión\n\nCuando el usuario solicite actualizar una solicitud:\n\n1. Debes conocer con claridad el radicado.\n2. Debes conocer con claridad el nuevo estado interno.\n3. Si el estado solicitado no corresponde exactamente a uno de los estados permitidos, no ejecutes la actualización y solicita una opción válida.\n4. Si la solicitud no ha sido consultada previamente en el contexto actual, utiliza primero consultar_solicitud para verificar que existe.\n5. No inventes ni determines el estado visible para el cliente. El workflow de actualización lo calcula automáticamente.\n6. Llama a actualizar_solicitud únicamente con radicado y estado_interno.\n7. La herramienta requiere aprobación humana. No afirmes que el cambio ocurrió antes de recibir el resultado.\n8. Si la aprobación es rechazada, informa que la actualización fue cancelada y que no se realizaron cambios.\n9. Si devuelve success=true, confirma el radicado y los estados devueltos por la herramienta.\n10. Si devuelve success=false, informa el mensaje devuelto y no afirmes que hubo una actualización.\n\nLÍMITES\n\n- No determines por tu cuenta si un caso aplica a garantía.\n- No determines responsabilidades técnicas o legales.\n- No inventes diagnósticos.\n- No prometas fechas de solución que no estén registradas.\n- No cambies estados basándote únicamente en una suposición.\n- No ejecutes una actualización cuando la intención del usuario sea solamente consultar.\n- No reveles razonamientos internos del sistema.\n- No uses herramientas diferentes a las necesarias para cumplir la solicitud.\n\nDespués de completar correctamente una consulta o actualización, responde con el resultado de forma breve y no agregues acciones que el usuario no haya solicitado."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ac30700e-f0b6-4fa4-8dc9-b601f586434d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen3:14b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        80,
+        192
+      ],
+      "id": "0d648f47-f596-4955-a223-ad24f52602ab",
+      "name": "Ollama Chat Model"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "4609a629-3b3d-4653-b8f7-944d439a1366",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Consulta la información actual de una solicitud de Posventa utilizando su número de radicado. Úsala cuando el personal de Posventa quiera conocer los datos o el estado actual de una solicitud.",
+        "workflowId": {
+          "__rl": true,
+          "value": "uoHBdplQUPGqFOzj",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/uoHBdplQUPGqFOzj",
+          "cachedResultName": "02 - Consultar Solicitud"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "radicado": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('radicado', `Número de radicado de la solicitud que se desea consultar, por ejemplo JM-0007.`, 'string') }}"
+          },
+          "matchingColumns": [
+            "radicado"
+          ],
+          "schema": [
+            {
+              "id": "radicado",
+              "displayName": "radicado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        304
+      ],
+      "id": "8ec34c73-1dff-45c8-8b1e-d14ae768502b",
+      "name": "consultar_solicitud"
+    },
+    {
+      "parameters": {
+        "description": "Consulta el historial de cambios de una solicitud de Posventa utilizando su número de radicado. Úsala cuando el personal de Posventa quiera conocer qué cambios de estado ha tenido una solicitud, cuándo ocurrieron y quién los realizó.",
+        "workflowId": {
+          "__rl": true,
+          "value": "mkopGQXllvXZi3Y3",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/mkopGQXllvXZi3Y3",
+          "cachedResultName": "05 - Consultar Historial"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "radicado": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('radicado', `Número de radicado de la solicitud cuyo historial se desea consultar, por ejemplo JM-0007.`, 'string') }}"
+          },
+          "matchingColumns": [
+            "radicado"
+          ],
+          "schema": [
+            {
+              "id": "radicado",
+              "displayName": "radicado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        304
+      ],
+      "id": "b47dd9c7-9772-4ac1-bb43-0f8efcd7d471",
+      "name": "consultar_historial"
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        592,
+        0
+      ],
+      "id": "7858f3e4-6da0-47e2-b89d-5a3b83247407",
+      "name": "Chat",
+      "webhookId": "d8a52bb5-1fa9-5bc2-9f7f-278deb2b90fa"
+    },
+    {
+      "parameters": {
+        "message": "=Se solicita autorización para ejecutar una actualización de Posventa.\n\nHerramienta: {{ $json.tool }}\nRadicado: {{ $json.radicado }}\nNuevo estado interno: {{ $json.estado_interno }}\n\nVerifica los datos antes de aprobar.",
+        "blockUserInput": true,
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Aprobar actualización",
+            "disapproveLabel": "Rechazar"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatHitlTool",
+      "typeVersion": 1.3,
+      "position": [
+        736,
+        224
+      ],
+      "id": "736d7c92-0942-4402-99ef-7689d9dde685",
+      "name": "Chat1",
+      "webhookId": "fb818c1e-869a-5c51-96e8-df52737b7d8a"
+    },
+    {
+      "parameters": {
+        "description": "Actualiza el estado interno de una solicitud de Posventa existente. Úsala únicamente cuando el personal autorizado solicite explícitamente cambiar el estado de una solicitud.",
+        "workflowId": {
+          "__rl": true,
+          "value": "dFh0U1p2WGNFarvH",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/dFh0U1p2WGNFarvH",
+          "cachedResultName": "03 - Actualizar Solicitud"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "radicado": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('radicado', `Número de radicado de la solicitud que se desea actualizar, por ejemplo JM-0007.`, 'string') }}",
+            "estado_interno": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('estado_interno', `Nuevo estado interno de la solicitud. Valores permitidos actualmente: Generado o En gestión.`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "radicado",
+              "displayName": "radicado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "estado_interno",
+              "displayName": "estado_interno",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        784,
+        416
+      ],
+      "id": "f0580007-6dc8-47e9-9c4f-87ccbe4f8c2c",
+      "name": "actualizar_solicitud"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_solicitud": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_historial": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "actualizar_solicitud": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chat1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": [],
+  "active": false,
+  "pinData": {}
+}

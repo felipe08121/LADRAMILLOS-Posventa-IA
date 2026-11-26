@@ -1,0 +1,120 @@
+{
+  "id": "0sB6cUwFQwrJc7w3",
+  "name": "04 - Gestión Posventa",
+  "description": null,
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Gestión de solicitudes de Posventa",
+        "formDescription": "Actualiza el estado de una solicitud utilizando su número de radicado.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Radicado",
+              "placeholder": "Ej. JM-0007",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Estado interno",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Generado"
+                  },
+                  {
+                    "option": "En gestión"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2f851659-2f56-43db-a2c0-e5842f51d024",
+      "name": "On form submission",
+      "webhookId": "21868861-0e83-5afb-b563-22e36341994f"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "dFh0U1p2WGNFarvH",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/dFh0U1p2WGNFarvH",
+          "cachedResultName": "03 - Actualizar Solicitud"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "radicado": "={{ $json[\"Radicado\"] }}",
+            "estado_interno": "={{ $json[\"Estado interno\"] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "radicado",
+              "displayName": "radicado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "estado_interno",
+              "displayName": "estado_interno",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0ee22f45-32d8-4f51-aca8-c6b88461b827",
+      "name": "Call '03 - Actualizar Solicitud'"
+    }
+  ],
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Call '03 - Actualizar Solicitud'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": [],
+  "active": false,
+  "pinData": {}
+}

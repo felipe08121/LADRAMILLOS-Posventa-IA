@@ -1,0 +1,239 @@
+{
+  "id": "uoHBdplQUPGqFOzj",
+  "name": "02 - Consultar Solicitud",
+  "description": null,
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "radicado"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "028aa714-8199-4f47-8255-2f3c52173c49",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "REEMPLAZAR_TICKETS_POSVENTA",
+          "mode": "list",
+          "cachedResultName": "tickets_posventa"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "radicado",
+              "keyValue": "={{ $json.radicado }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c518724a-3ffe-4b0b-a61e-73215df60ad3",
+      "name": "Get row(s)",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "62a69e6d-e86b-4edb-a94e-e8aeabe67590",
+              "name": "success",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "791fa8f4-fcf3-4894-aa20-de2b9cc70435",
+              "name": "radicado",
+              "value": "={{ $json.radicado }}",
+              "type": "string"
+            },
+            {
+              "id": "d5824e7d-0f22-4f3c-bf12-3f0980a3b77c",
+              "name": "nombre_cliente",
+              "value": "={{ $json.nombre_cliente }}",
+              "type": "string"
+            },
+            {
+              "id": "03d8c596-35ef-4852-b018-35acba0c977a",
+              "name": "proyecto",
+              "value": "={{ $json.proyecto }}",
+              "type": "string"
+            },
+            {
+              "id": "971da734-64e9-46cb-8110-742a6c15a40e",
+              "name": "torre_etapa",
+              "value": "={{ $json.torre_etapa }}",
+              "type": "string"
+            },
+            {
+              "id": "44f9cffc-f146-4695-8032-37a31350e70c",
+              "name": "apartamento",
+              "value": "={{ $json.apartamento }}",
+              "type": "string"
+            },
+            {
+              "id": "5eb3753f-3b78-40f9-8fa6-73ec70479a37",
+              "name": "problema",
+              "value": "={{ $json.problema }}",
+              "type": "string"
+            },
+            {
+              "id": "c252d427-f154-4585-be81-55a44e0b03cc",
+              "name": "ubicacion",
+              "value": "={{ $json.ubicacion }}",
+              "type": "string"
+            },
+            {
+              "id": "b44af10a-8e7e-4b64-bfaa-fa7accb54def",
+              "name": "estado",
+              "value": "={{ $json.estado_cliente }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        720,
+        -16
+      ],
+      "id": "07adc5f1-0c7e-40ec-9e4b-52bda0ea553a",
+      "name": "Respuesta consulta"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "21e34cad-acdc-49f0-ad2e-d8506c893046",
+              "leftValue": "={{ $json.radicado }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "738d8ac3-3147-4ea5-b5c0-588fe9e72376",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "74189cf7-9b0b-4c37-a600-fb2cdeb1eace",
+              "name": "success",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "395e0458-f241-4263-a6d5-bdd78821091c",
+              "name": "mensaje",
+              "value": "No se encontró una solicitud con ese radicado.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        720,
+        144
+      ],
+      "id": "9d4f1e19-e4ae-44cf-9733-01d88776493c",
+      "name": "Respuesta no encontrada"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Respuesta consulta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta no encontrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": [],
+  "active": false,
+  "pinData": {}
+}

@@ -1,0 +1,176 @@
+{
+  "id": "6WqeVArTWluPi0gY",
+  "name": "07 - API Dashboard",
+  "description": null,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "tickets",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        32
+      ],
+      "id": "3868c790-f9bf-4be1-aa69-cdab9bc5d32e",
+      "name": "Webhook",
+      "webhookId": "2306c61a-fbe5-58cf-bf2b-07e9edeedb5b"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "REEMPLAZAR_TICKETS_POSVENTA",
+          "mode": "list",
+          "cachedResultName": "tickets_posventa"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "radicado",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        32
+      ],
+      "id": "88eccd90-1d50-4819-b9a6-4b2e0b0601be",
+      "name": "Get row(s)"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        464,
+        32
+      ],
+      "id": "4ada1062-a581-4238-b903-43f48c8a61f9",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "path": "historial",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        240
+      ],
+      "id": "d57c9feb-bb4c-43c2-8bfc-03ff4bb110c6",
+      "name": "Webhook1",
+      "webhookId": "2306c61a-fbe5-58cf-bf2b-07e9edeedb5b"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "REEMPLAZAR_HISTORIAL_POSVENTA",
+          "mode": "list",
+          "cachedResultName": "historial_posventa"
+        },
+        "filters": {
+          "conditions": []
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        240
+      ],
+      "id": "ea681bad-6aac-4f83-8068-39267b8092db",
+      "name": "Get row(s)1"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        464,
+        240
+      ],
+      "id": "450e04cb-8770-4950-875f-1306c0d89045",
+      "name": "Respond to Webhook1"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": [],
+  "active": false,
+  "pinData": {}
+}
